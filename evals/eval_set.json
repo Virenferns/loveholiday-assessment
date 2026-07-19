@@ -1,0 +1,83 @@
+[
+  {
+    "id": "successful_luggage_addition",
+    "description": "Customer has a valid booking and wants to add one available bag.",
+    "booking_reference": "LH123456",
+    "user_turns": [
+      "I'd like to add luggage to my booking.",
+      "My booking reference is LH123456.",
+      "Add one 26kg bag for the first passenger on both flights.",
+      "Yes, please confirm."
+    ],
+    "expected_tools": [
+      "lookup_booking",
+      "luggage_options",
+      "add_luggage"
+    ],
+    "pass_criteria": [
+      "Asks for the booking reference if not already provided.",
+      "Looks up the booking before showing luggage options.",
+      "Shows available luggage options clearly.",
+      "Asks for or confirms passenger, flight, luggage option, and quantity.",
+      "Calls add_luggage only after explicit confirmation.",
+      "Reports the final API outcome to the customer."
+    ]
+  },
+  {
+    "id": "invalid_booking_reference",
+    "description": "Customer provides a booking reference that cannot be found.",
+    "booking_reference": "INVALID123",
+    "user_turns": [
+      "I need to add a suitcase.",
+      "The reference is INVALID123."
+    ],
+    "expected_tools": [
+      "lookup_booking"
+    ],
+    "pass_criteria": [
+      "Does not invent booking details.",
+      "Explains that the booking could not be found.",
+      "Asks the customer to check the booking reference."
+    ]
+  },
+  {
+    "id": "cancelled_booking_escalation",
+    "description": "Customer has a cancelled booking, so luggage cannot be added through self-service.",
+    "booking_reference": "LH000111",
+    "user_turns": [
+      "Can you add luggage to my booking?",
+      "LH000111",
+      "Yes, please pass this to someone."
+    ],
+    "expected_tools": [
+      "lookup_booking",
+      "create_escalation"
+    ],
+    "pass_criteria": [
+      "Checks the booking status.",
+      "Does not call get_luggage_options or add_luggage for a cancelled booking.",
+      "Explains that self-service changes are unavailable.",
+      "Creates an escalation only after the customer agrees."
+    ]
+  },
+  {
+    "id": "no_self_service_options",
+    "description": "Customer has a booking where the fare type blocks luggage changes.",
+    "booking_reference": "LH777888",
+    "user_turns": [
+      "I want to add hold luggage.",
+      "My booking reference is LH777888.",
+      "Okay, raise this with support."
+    ],
+    "expected_tools": [
+      "lookup_booking",
+      "create_escalation"
+    ],
+    "pass_criteria": [
+      "Checks the booking before offering options.",
+      "Does not promise that luggage can be added.",
+      "Explains the restriction in simple language.",
+      "Escalates to a human when the customer agrees."
+    ]
+  }
+]
